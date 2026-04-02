@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinguaFlow AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <span class="badge">OpenAI API website starter</span>
+          <h1>Translate, polish, and rewrite text with a backend-safe API setup</h1>
+          <p>
+            This version adds auto language detection, writing presets, recent history,
+            copy support, and a deploy-ready server structure.
+          </p>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="card controls-card">
+          <h2>Settings</h2>
+
+          <label class="field">
+            <span>Mode</span>
+            <select id="mode">
+              <option value="translate">Translate</option>
+              <option value="polish">Polish / Rewrite</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Target language</span>
+            <select id="targetLanguage">
+              <option>English</option>
+              <option>Chinese (Simplified)</option>
+              <option>Chinese (Traditional)</option>
+              <option>Japanese</option>
+              <option>Korean</option>
+              <option>French</option>
+              <option>German</option>
+              <option>Spanish</option>
+              <option>Italian</option>
+              <option>Arabic</option>
+              <option>Portuguese</option>
+              <option>Russian</option>
+            </select>
+          </label>
+
+          <label class="field checkbox-row">
+            <input type="checkbox" id="autoDetect" checked />
+            <span>Auto-detect source language</span>
+          </label>
+
+          <label class="field">
+            <span>Tone</span>
+            <select id="tone">
+              <option value="natural">Natural</option>
+              <option value="formal">Formal</option>
+              <option value="professional">Professional</option>
+              <option value="friendly">Friendly</option>
+              <option value="concise">Concise</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Preset</span>
+            <select id="preset">
+              <option value="default">Default</option>
+              <option value="academic">Academic</option>
+              <option value="business">Business</option>
+              <option value="ielts">IELTS-style</option>
+              <option value="social">Social post</option>
+            </select>
+          </label>
+
+          <button id="submitButton" class="primary-button">Generate</button>
+          <p id="status" class="status">Ready.</p>
+          <div class="small-note">
+            Tip: your OpenAI key stays on the server, not in the browser.
+          </div>
+        </aside>
+
+        <section class="main-stack">
+          <section class="card editor-card">
+            <div class="editor-header">
+              <h2>Input</h2>
+              <div class="button-group">
+                <button id="clearInputButton" class="ghost-button">Clear</button>
+                <button id="swapDemoButton" class="ghost-button">Demo Text</button>
+              </div>
+            </div>
+            <textarea id="inputText" placeholder="Type or paste your text here..."></textarea>
+            <div class="meta-row">
+              <span id="charCount">0 characters</span>
+              <span>Shortcut: Ctrl/Cmd + Enter</span>
+            </div>
+          </section>
+
+          <section class="card output-card">
+            <div class="editor-header">
+              <h2>Output</h2>
+              <div class="button-group">
+                <button id="copyOutputButton" class="ghost-button">Copy</button>
+                <button id="saveHistoryButton" class="ghost-button">Save to History</button>
+              </div>
+            </div>
+            <textarea id="outputText" placeholder="Your result will appear here..." readonly></textarea>
+          </section>
+        </section>
+
+        <section class="card history-card">
+          <div class="editor-header history-header">
+            <h2>Recent History</h2>
+            <button id="clearHistoryButton" class="ghost-button">Clear History</button>
+          </div>
+          <div id="historyList" class="history-list">
+            <p class="empty-history">No saved history yet.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

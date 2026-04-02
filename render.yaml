@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: linguaflow-ai
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5.4
+      - key: RATE_LIMIT_MAX
+        value: 30
+      - key: MAX_INPUT_CHARS
+        value: 12000
